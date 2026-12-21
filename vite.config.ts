@@ -7,7 +7,8 @@ export default defineConfig(({ mode }) => {
   return {
     base: './', // Changed from '/twells89.github.io/'
     server: {
-      host: "::",
+      // Loopback only. Never bind the dev server to 0.0.0.0 / `host: true` / "::" (CVE-2026-140097).
+      host: "localhost",
       port: 8080,
     },
     build: {
